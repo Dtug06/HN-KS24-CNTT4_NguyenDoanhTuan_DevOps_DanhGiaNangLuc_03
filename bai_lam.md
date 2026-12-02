@@ -21,6 +21,13 @@ Tại thời điểm bắt đầu lượt hỗ trợ Pha 2, main đã push commi
 - Thêm Dockerfile đa giai đoạn với Gradle/JDK 17 và JRE 17, Compose gốc với bốn biến môi trường, và CI chạy test, build JAR và lưu artifact shoplite-build.
 - [CI đầu tiên trong Pha 2 đã chạy thành công](https://github.com/Dtug06/HN-KS24-CNTT4_NguyenDoanhTuan_DevOps_DanhGiaNangLuc/actions/runs/46829630550).
 
+#### Kết quả kiểm chứng trong Codespace
+
+- Chạy mỗi script Intern hai lần liên tiếp. Cổng 8083 phục vụ trang Nginx. PostgreSQL kết nối được qua cổng 5435 với CSDL và user baocao, dùng volume pgdata-csv.
+- Dockerfile dùng jlink để đóng gói các mô-đun JRE 17 cần thiết. Image đo được 210.597.575 byte và chạy với UID 1001. Kiểm tra trong image xác nhận có Java 17 và không có javac hoặc Gradle. Với profile local, /actuator/health trả UP.
+- Compose chạy ở cổng mẫu 8088, với ứng dụng và PostgreSQL đều báo UP. Tạo sản phẩm qua API, chạy docker compose down rồi docker compose up -d, và tìm lại đúng sản phẩm theo ID và tên. Dùng thêm bộ tên CSDL, user, mật khẩu và cổng 18088 khác giá trị mẫu để kiểm tra ánh xạ biến môi trường.
+- GitHub Actions tạo artifact shoplite-build trong lần CI Pha 2 đã liên kết ở trên.
+
 ### Báo cáo sự cố hệ thống junior/ (4.3.1)
 
 Các dòng dưới đây ghi chẩn đoán từ cấu hình hiện tại và cách kiểm chứng sau khi sửa. Cấu hình Junior chưa được sửa trong lượt này.
