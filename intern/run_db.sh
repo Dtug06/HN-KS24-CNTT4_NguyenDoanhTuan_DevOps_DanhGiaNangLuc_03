@@ -2,7 +2,8 @@
 set -eu
 
 if docker container inspect pg-csv >/dev/null 2>&1; then
-    docker container rm -f pg-csv >/dev/null
+    docker container start pg-csv >/dev/null
+    exit 0
 fi
 
 docker run -d \
